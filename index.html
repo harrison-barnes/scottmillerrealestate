@@ -251,7 +251,7 @@ footer.site .wrap{display:flex;justify-content:space-between;gap:24px;flex-wrap:
 
   <section id="sales">
     <div class="wrap">
-      <div class="section-head reveal"><h2>Where I've closed</h2><p>A selection of recent sales, from Buffalo Grove to Glenview to Lincoln Park. Pick one to find it on the map.</p></div>
+      <div class="section-head reveal"><h2>Where I've closed</h2><p>Recent sales, from Buffalo Grove to Glenview to Lincoln Park. Pick one to find it on the map.</p></div>
       <div class="map-grid reveal" style="--d:.1s">
         <div id="salesmap" role="region" aria-label="Map of Scott's recent sales"></div>
         <ul class="sales-list" id="sales-list"></ul>
@@ -413,12 +413,23 @@ const SALES = [
   {addr:"25707 N Eagle Dr", city:"Mundelein", price:640000, role:"Represented the seller", ll:[42.2367,-88.0078]},
   {addr:"7818 W 101st Pl", city:"Palos Hills", price:360000, role:"Represented the buyer", ll:[41.7066,-87.8131]},
   {addr:"212 N Louis St", city:"Mount Prospect", price:375000, role:"Represented the buyer", ll:[42.0701,-87.9273]},
-  {addr:"238 Ridge Rd", city:"Highland Park", price:405000, role:"Sold July 2024", ll:[42.1571,-87.8116]},
-  {addr:"7209 Foster St", city:"Morton Grove", price:360000, role:"Represented the seller", ll:[42.0538,-87.8065]},
-  {addr:"1300 W Altgeld St #142", city:"Chicago, Lincoln Park", price:400000, role:"Represented the buyer", ll:[41.9271,-87.6607]},
-  {addr:"1057 N Winchester Ave #1", city:"Chicago, Ukrainian Village", price:853000, role:"Represented the buyer", ll:[41.9006,-87.6759]},
-  {addr:"2015 S Finley Rd #207", city:"Lombard", price:199100, role:"Represented the seller", ll:[41.8477,-88.0263]},
+  {addr:"2104 W Belmont Ave #4W", city:"Chicago, Roscoe Village", price:835000, role:"Represented the buyer", ll:[41.9396,-87.681]},
+  {addr:"1104 Hyde Park Ln", city:"Naperville", price:586000, role:"Represented the buyer", ll:[41.7474,-88.1101]},
   {addr:"200 Heath Pl", city:"Westmont", price:480000, role:"Represented the seller", ll:[41.7791,-87.9716]},
+  {addr:"1000 W Washington Blvd #320", city:"Chicago, West Loop", price:374556, role:"Represented the buyer", ll:[41.8831,-87.6522]},
+  {addr:"3104 Antelope Springs Rd", city:"Northbrook", price:450000, role:"Represented the buyer", ll:[42.1348,-87.8551]},
+  {addr:"313 Deming Pl", city:"Westmont", price:550000, role:"Represented the buyer", ll:[41.7782,-87.967]},
+  {addr:"1811 Emerson St", city:"Evanston", price:605000, role:"Represented the buyer", ll:[42.0522,-87.6976]},
+  {addr:"2015 S Finley Rd #207", city:"Lombard", price:199100, role:"Represented the seller", ll:[41.8477,-88.0263]},
+  {addr:"1913 Westleigh Dr", city:"Glenview", price:1375000, role:"Represented the buyer", ll:[42.1048,-87.8063]},
+  {addr:"7209 Foster St", city:"Morton Grove", price:360000, role:"Represented the seller", ll:[42.0538,-87.8065]},
+  {addr:"4901 Golf Rd #203", city:"Skokie", price:200000, role:"Represented the buyer", ll:[42.0552,-87.7491]},
+  {addr:"33 Timber Hill Rd", city:"Buffalo Grove", price:480000, role:"Represented the buyer", ll:[42.1531,-87.9804]},
+  {addr:"828 Jefferson St", city:"Hinsdale", price:825000, role:"Represented the buyer", ll:[41.8159,-87.9194]},
+  {addr:"2805 S Briarwood Dr W", city:"Arlington Heights", price:475000, role:"Represented the seller", ll:[42.033,-87.9688]},
+  {addr:"1300 W Altgeld St #142", city:"Chicago, Lincoln Park", price:400000, role:"Represented the buyer", ll:[41.9271,-87.6607]},
+  {addr:"238 Ridge Rd", city:"Highland Park", price:405000, role:"Represented the seller", ll:[42.1571,-87.8116]},
+  {addr:"1057 N Winchester Ave #1", city:"Chicago, Ukrainian Village", price:853000, role:"Represented the buyer", ll:[41.9006,-87.6759]},
   {addr:"1802 Foxfield Dr", city:"Joliet", price:335000, role:"Represented the buyer", ll:[41.5544,-88.151]},
   {addr:"1101 Buell Ave", city:"Joliet", price:345000, role:"Represented the buyer", ll:[41.5293,-88.1086]}
 ];
@@ -464,7 +475,7 @@ map.on("popupclose", () => markers.forEach(o => { o.b.setAttribute("aria-pressed
 /* Pins drop in one by one when the map scrolls into view */
 new IntersectionObserver((ents, obs) => {
   if (!ents[0].isIntersecting) return;
-  markers.forEach((o, i) => setTimeout(() => pinOf(o.m)?.classList.add("on"), reduce ? 0 : 400 + i * 80));
+  markers.forEach((o, i) => setTimeout(() => pinOf(o.m)?.classList.add("on"), reduce ? 0 : 400 + i * 60));
   obs.disconnect();
 }, {threshold:.35}).observe(document.getElementById("salesmap"));
 
