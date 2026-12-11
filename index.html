@@ -326,7 +326,7 @@ footer.site .wrap{display:flex;justify-content:space-between;gap:24px;flex-wrap:
     <div class="wrap contact-grid">
       <div class="reveal">
         <h2>Let's talk about your move</h2>
-        <p style="margin-top:20px">Tell me a little about what you're looking for. The form opens your email app with the message ready to send, or call or text me directly.</p>
+        <p style="margin-top:20px">Tell me a little about what you're looking for. Send me a note here and I'll get back to you, or call or text me directly.</p>
         <div class="contact-card">
           <img src="img/scott.jpg" alt="" width="72" height="72">
           <p><strong>Scott Miller</strong>, REALTOR®<br><a href="tel:+18478671616">847.867.1616</a><br><a href="mailto:scott.miller@benlalezteam.com">scott.miller@benlalezteam.com</a></p>
@@ -342,7 +342,8 @@ footer.site .wrap{display:flex;justify-content:space-between;gap:24px;flex-wrap:
           <select name="intent"><option>Buy a home</option><option>Sell a home</option><option>Buy and sell</option><option>Just exploring</option></select>
         </label>
         <label>Anything else?<textarea name="msg" placeholder="Areas, timing, budget"></textarea></label>
-        <button class="btn btn-primary" type="submit">Email Scott</button>
+        <input type="text" name="_honey" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px">
+        <button class="btn btn-primary" type="submit">Send to Scott</button>
         <p id="sent" role="status"></p>
       </form>
     </div>
@@ -503,13 +504,33 @@ LISTINGS.forEach((l, i) => {
 });
 
 /* Contact form: opens the visitor's email app with the message filled in. */
-document.getElementById("contact-form").addEventListener("submit", e => {
+document.getElementById("contact-form").addEventListener("submit", async e => {
   e.preventDefault();
-  const f = new FormData(e.target);
+  const form = e.target, f = new FormData(form), out = document.getElementById("sent"), btn = form.querySelector("button");
+  if (f.get("_honey")) return;
   const subject = `${f.get("intent")}: website inquiry from ${f.get("name")}`;
-  const body = `Name: ${f.get("name")}\nPhone: ${f.get("phone") || "-"}\nEmail: ${f.get("email")}\nLooking to: ${f.get("intent")}\n\n${f.get("msg") || ""}`;
-  location.href = `mailto:scott.miller@benlalezteam.com?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
-  document.getElementById("sent").textContent = "Your email app should open with the message ready. If it doesn't, email scott.miller@benlalezteam.com.";
+  const mailto = `mailto:scott.miller@benlalezteam.com?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(`Name: ${f.get("name")}\nPhone: ${f.get("phone") || "-"}\nEmail: ${f.get("email")}\nLooking to: ${f.get("intent")}\n\n${f.get("msg") || ""}`)}`;
+  btn.disabled = true; btn.textContent = "Sending…";
+  try {
+    const r = await fetch("https://formsubmit.co/ajax/scott.miller@benlalezteam.com", {
+      method: "POST",
+      headers: {"Content-Type": "application/json", "Accept": "application/json"},
+      body: JSON.stringify({
+        name: f.get("name"), email: f.get("email"), phone: f.get("phone") || "-",
+        "looking to": f.get("intent"), message: f.get("msg") || "-",
+        _subject: subject, _replyto: f.get("email"), _template: "table", _captcha: "false"
+      })
+    });
+    const j = await r.json().catch(() => ({}));
+    if (!r.ok || String(j.success) !== "true") throw new Error(j.message || r.status);
+    form.reset();
+    out.textContent = "Thanks! Your message is on its way. I'll be in touch soon.";
+    btn.textContent = "Sent";
+  } catch (err) {
+    btn.disabled = false; btn.textContent = "Send to Scott";
+    out.innerHTML = "";
+    out.append("Something went wrong sending that. Please ", Object.assign(document.createElement("a"), {href: mailto, textContent: "email me directly"}), " or call 847.867.1616.");
+  }
 });
 </script>
 </body>
